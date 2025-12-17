@@ -1,0 +1,42 @@
+# Name: Ephraim Odongo ABMI/00451/2023
+# Name: Abdiaziz Abdikadir ABMI/02599/2023
+# Name: Walter Nyagiro ABMI/00945/2023
+
+password = "TUK123"
+attempts = 3
+
+while attempts > 0:
+    entered_pass = input(f"Password ({attempts} left): ")
+   
+    if entered_pass == password:
+        print("\nAccess Granted!\n")
+       
+        while True:
+            student_name = input("Student Name: ")
+           
+            try:
+                score = float(input(f"Score for {student_name}: "))
+               
+                if score >= 70:
+                    grade = "A"
+                elif score >= 60:
+                    grade = "B"
+                elif score >= 50:
+                    grade = "C"
+                elif score >= 40:
+                    grade = "D"
+                else:
+                    grade = "F"
+               
+                print(f"Result: {student_name} - Grade {grade}\n")
+               
+            except ValueError:
+                print("Error: Please use numbers for the score.\n")
+       
+        break
+    else:
+        attempts -= 1
+        if attempts > 0:
+            print("Wrong password.\n")
+        else:
+            print("Access Denied.")
